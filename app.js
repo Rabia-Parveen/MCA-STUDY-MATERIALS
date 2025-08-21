@@ -43,6 +43,26 @@ function App() {
     const [selectedQuestionPaperSemester, setSelectedQuestionPaperSemester] = React.useState(null);
     const [selectedQuestionPaperSubject, setSelectedQuestionPaperSubject] = React.useState(null);
     
+    // Pin state for courses, subjects, question papers
+const [pinnedCourses, setPinnedCourses] = React.useState([]);
+
+// Load pins from localStorage on first render
+React.useEffect(() => {
+  setPinnedCourses(JSON.parse(localStorage.getItem('pinnedCourses') || '[]'));
+}, []);
+
+// Toggle pin for a course
+const togglePinCourse = (courseCode) => {
+  let updated;
+  if (pinnedCourses.includes(courseCode)) {
+    updated = pinnedCourses.filter(id => id !== courseCode);
+  } else {
+    updated = [...pinnedCourses, courseCode];
+  }
+  setPinnedCourses(updated);
+  localStorage.setItem('pinnedCourses', JSON.stringify(updated));
+};
+
     // Advanced search filters state
     const [showAdvancedFilters, setShowAdvancedFilters] = React.useState(false);
     const [filters, setFilters] = React.useState({
@@ -239,7 +259,8 @@ function App() {
             filteredCourses.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredCourses.map(course => (
-                  <CourseCard key={course.code} course={course} onViewDetails={setSelectedCourse} />
+                  <CourseCard key={course.code} course={course} onViewDetails={setSelectedCourse} pinned={pinnedCourses.includes(course.code)}
+    onPin={() => togglePinCourse(course.code)} />
                 ))}
               </div>
             ) : (
@@ -258,12 +279,16 @@ function App() {
                 courses={categorizedCourses.theory} 
                 icon="book-open" 
                 color="bg-blue-500" 
+                pinnedCourses={pinnedCourses}
+                togglePinCourse={togglePinCourse}
               />
               <CategorySection 
                 title="Laboratory Courses" 
                 courses={categorizedCourses.lab} 
                 icon="flask-conical" 
                 color="bg-green-500" 
+                pinnedCourses={pinnedCourses}
+                togglePinCourse={togglePinCourse} 
               />
               {selectedSemester === 'Semester II' && (
                 <>
@@ -272,12 +297,16 @@ function App() {
                     courses={categorizedCourses.electiveI} 
                     icon="layers" 
                     color="bg-yellow-500" 
+                    pinnedCourses={pinnedCourses}
+                    togglePinCourse={togglePinCourse}
                   />
                   <CategorySection 
                     title="Elective II" 
                     courses={categorizedCourses.electiveII} 
                     icon="layers" 
                     color="bg-yellow-500" 
+                    pinnedCourses={pinnedCourses}
+                    togglePinCourse={togglePinCourse}
                   />
                 </>
               )}
@@ -287,13 +316,15 @@ function App() {
                     title="Elective III" 
                     courses={categorizedCourses.electiveIII} 
                     icon="layers" 
-                    color="bg-yellow-500" 
+                    color="bg-yellow-500" pinnedCourses={pinnedCourses}
+                    togglePinCourse={togglePinCourse}
                   />
               <CategorySection 
                     title="Elective IV" 
                     courses={categorizedCourses.electiveIV} 
                 icon="layers" 
-                color="bg-yellow-500" 
+                color="bg-yellow-500" pinnedCourses={pinnedCourses}
+                togglePinCourse={togglePinCourse}
               />
                 </>
               )}
@@ -302,6 +333,8 @@ function App() {
                 courses={categorizedCourses.project} 
                 icon="folder-open" 
                 color="bg-purple-500" 
+                pinnedCourses={pinnedCourses}
+                togglePinCourse={togglePinCourse}
               />
             </div>
           )}

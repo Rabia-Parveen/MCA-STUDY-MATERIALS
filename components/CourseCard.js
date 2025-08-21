@@ -1,4 +1,6 @@
-function CourseCard({ course, onViewDetails }) {
+import PinButton from './PinButton';
+
+function CourseCard({ course, onViewDetails, pinned, onPin }) {
   try {
     // Function to check if course has notes available
     const hasNotes = (courseCode) => {
@@ -59,7 +61,15 @@ function CourseCard({ course, onViewDetails }) {
         onClick={handleCardClick}
         data-name="course-card" 
         data-file="components/CourseCard.js"
+
+
       >
+            {/* Pin Button at top left */}
+    <PinButton
+      pinned={pinned}
+      onClick={onPin}
+    />
+
         {/* Coming Soon Badge */}
         {isClickable && !courseHasNotes && (
           <div className="absolute -top-2 -right-2 z-10">

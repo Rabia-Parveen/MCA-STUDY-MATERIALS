@@ -1,4 +1,4 @@
-function CategorySection({ title, courses, icon, color }) {
+function CategorySection({ title, courses, icon, color, pinnedCourses, togglePinCourse }) {
   try {
     if (courses.length === 0) return null;
 
@@ -62,7 +62,8 @@ function CategorySection({ title, courses, icon, color }) {
                   </a>
                 </div>
               ) : (
-                <CourseCard key={course.code} course={course} onViewDetails={window.handleCourseDetails} />
+                <CourseCard key={course.code} course={course} onViewDetails={window.handleCourseDetails} pinned={pinnedCourses.includes(course.code)}
+  onPin={() => togglePinCourse(course.code)} />
               )
             ) : (
               <div
